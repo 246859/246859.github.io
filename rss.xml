@@ -6,8 +6,8 @@
     <link>https://246859.github.io/my-blog-giscus/</link>
     <description>寒江蓑笠翁的个人博客</description>
     <language>zh-CN</language>
-    <pubDate>Fri, 29 Aug 2025 14:34:18 GMT</pubDate>
-    <lastBuildDate>Fri, 29 Aug 2025 14:34:18 GMT</lastBuildDate>
+    <pubDate>Sun, 01 Feb 2026 03:02:09 GMT</pubDate>
+    <lastBuildDate>Sun, 01 Feb 2026 03:02:09 GMT</lastBuildDate>
     <generator>vuepress-plugin-feed2</generator>
     <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
     <category>技术日志</category>
@@ -26,6 +26,298 @@
     <category>每日发现</category>
     <category>设计模式</category>
     <category>rust</category>
+    <item>
+      <title>KubeJS 模组脚本开发基础指南</title>
+      <link>https://246859.github.io/my-blog-giscus/posts/code/kubejs_basic_guide.html</link>
+      <guid>https://246859.github.io/my-blog-giscus/posts/code/kubejs_basic_guide.html</guid>
+      <source url="https://246859.github.io/my-blog-giscus/rss.xml">KubeJS 模组脚本开发基础指南</source>
+      <description>KubeJS 模组脚本开发基础指南</description>
+      <category>技术日志</category>
+      <pubDate>Sun, 01 Feb 2026 00:00:00 GMT</pubDate>
+      <content:encoded><![CDATA[<h1> KubeJS 模组脚本开发基础指南</h1>
+<figure><img src="https://kubejs.com/img/logo/title.png" alt="" tabindex="0" loading="lazy"><figcaption></figcaption></figure>
+<!-- more -->
+<hr>
+<p>这是一份面向“想用脚本给整合包/服务器加功能”的入门指南，重点覆盖 KubeJS 的概念、目录结构、脚本类型、常用写法与常见坑点。</p>
+<h2> 0. 前置技能（建议）</h2>
+<ol>
+<li>JavaScript（偏 ES5）</li>
+</ol>
+<ul>
+<li>变量与作用域、对象/数组、函数、闭包</li>
+<li>JSON 读写与基本调试思路（日志、逐步缩小范围）</li>
+</ul>
+<ol start="2">
+<li>Minecraft 基础概念</li>
+</ol>
+<ul>
+<li>指令、记分板（scoreboard）、实体/方块、维度</li>
+<li>数据包（data pack）与资源包（resource pack）的基本概念（不要求会写，但要知道它们在干嘛）</li>
+</ul>
+<ol start="3">
+<li>模组加载器与版本意识</li>
+</ol>
+<ul>
+<li>Forge / Fabric / NeoForge 的区别</li>
+<li>“同一个模组”会按 MC 版本、加载器拆成不同文件/分支</li>
+</ul>
+<ol start="4">
+<li>VS Code 基础使用</li>
+</ol>
+<ul>
+<li>安装 VS Code，并用“打开文件夹”方式打开 <code>.minecraft</code> 目录</li>
+<li>需要补全时配合 ProbeJS 生成类型声明（见第 3 节）</li>
+</ul>
+<h2> 1. KubeJS 是什么？能做什么？</h2>
+<p>官网：<a href="https://kubejs.com/" target="_blank" rel="noopener noreferrer">https://kubejs.com/</a></p>
+<p>KubeJS 是一个“用 JavaScript 写脚本来扩展游戏逻辑/数据内容”的模组。定位并非编写新的 Java 模组（.jar），而是用脚本完成：</p>
+<ul>
+<li>改配方、改战利品、改标签（本质是数据包层面的内容）</li>
+<li>监听事件做逻辑（服务端事件、客户端渲染事件等）</li>
+<li>注册指令，做活动系统、任务系统联动、计分板奖励等</li>
+<li>配合其它 KubeJS addon（例如配方系统扩展、UI/任务联动等）实现更多玩法</li>
+</ul>
+<h3> 1.1 关键前置模组</h3>
+<p>常见的“前置依赖关系”可按下述方式理解：</p>
+<ul>
+<li>Rhino：给 KubeJS 提供 JavaScript 运行时（脚本引擎）
+<ul>
+<li>示例版本：Rhino <code>2001.2.3-build-10</code></li>
+</ul>
+</li>
+<li>Architectury API：跨加载器/通用层依赖（很多跨端模组会用）
+<ul>
+<li>示例版本：Architectury API <code>9.2.14</code></li>
+</ul>
+</li>
+</ul>
+<h3> 1.2 版本与加载器关系（Forge / NeoForge）</h3>
+<p>核心结论（用来避免选错文件）：</p>
+<ul>
+<li>
+<p>Minecraft <code>1.20.1</code> 及以前：Forge 生态非常完整，很多模组都有 Forge 版。</p>
+</li>
+<li>
+<p>从 <code>1.20.2+</code> 往后：Forge 与 NeoForge 分家，很多模组开始把重心转向 NeoForge。</p>
+</li>
+<li>
+<p>KubeJS 的 Forge 分支在 <code>1.20.1</code> 常见上限示例：<code>2001.6.5-build 16</code>。</p>
+</li>
+<li>
+<p>Minecraft <code>1.21</code>：通常需要 NeoForge 才能加载对应的新版本（Forge 生态在 1.21 不作为主线）。</p>
+</li>
+<li>
+<p>选择模组时：先确定 MC 版本 → 加载器 → 再选择对应模组文件。</p>
+</li>
+</ul>
+<h2> 2. kubejs 文件夹结构</h2>
+<p>KubeJS 在游戏首次运行后会生成 <code>kubejs/</code> 目录，按“脚本类型 / 资源与数据 / 开发辅助”拆分组织。</p>
+<h3> 2.1 目录树（ASCII）</h3>
+<p>下面是一份典型的 <code>kubejs/</code> 目录结构（不同整合包可能略有差异）：</p>
+<div class="language-text line-numbers-mode" data-ext="text"><div class="line-numbers" aria-hidden="true"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><h3> 2.2 各目录用途</h3>
+<ul>
+<li>
+<p><code>startup_scripts/</code></p>
+<ul>
+<li>作用：启动阶段执行。适合做“全局配置入口”“注册类内容”（不同版本可重载能力不同）。</li>
+</ul>
+</li>
+<li>
+<p><code>server_scripts/</code></p>
+<ul>
+<li>作用：服务端逻辑与事件监听。适合做活动系统、计分板、持久化、指令注册、实体事件等。</li>
+</ul>
+</li>
+<li>
+<p><code>client_scripts/</code></p>
+<ul>
+<li>作用：客户端本地渲染与交互。适合做 HUD、界面绘制、客户端事件响应。</li>
+<li>约束：不作为“权威逻辑”，重要数据以服务端为准。</li>
+</ul>
+</li>
+<li>
+<p><code>data/</code></p>
+<ul>
+<li>作用：数据包内容。常见包括配方（recipes）、战利品（loot_tables）、标签（tags）等。</li>
+</ul>
+</li>
+<li>
+<p><code>assets/</code></p>
+<ul>
+<li>作用：资源包内容。常见包括贴图（textures）、模型（models）、语言文件（lang）等。</li>
+</ul>
+</li>
+<li>
+<p><code>config/</code></p>
+<ul>
+<li>作用：模组配置文件目录。一般由模组自动生成或由整合包维护。</li>
+</ul>
+</li>
+<li>
+<p><code>probe/</code></p>
+<ul>
+<li>作用：ProbeJS 的输出目录（用于 IDE 补全与类型提示），详见第 3 节。</li>
+</ul>
+</li>
+<li>
+<p><code>jsconfig.json</code></p>
+<ul>
+<li>作用：让 VS Code/TypeScript 语言服务正确识别脚本工程与类型声明。</li>
+</ul>
+</li>
+<li>
+<p><code>README.txt</code></p>
+<ul>
+<li>作用：KubeJS 的说明文件，包含基础指引与提示。</li>
+</ul>
+</li>
+</ul>
+<h2> 3. ProbeJS：让 VS Code 具备补全与类型提示</h2>
+<p>ProbeJS 是一个专门为 KubeJS 脚本服务的辅助模组：它会扫描整合包中的方块/物品/事件等信息，生成 VS Code 可识别的类型声明，从而在编写脚本时提供自动补全、参数提示与跳转能力。</p>
+<p>参考说明：<a href="https://www.mcmod.cn/class/6486.html" target="_blank" rel="noopener noreferrer">https://www.mcmod.cn/class/6486.html</a></p>
+<h3> 3.1 典型工作流</h3>
+<ol>
+<li>安装 VS Code。</li>
+<li>安装 ProbeJS 模组（以及需要时的 IconExporter）。</li>
+<li>启动 Minecraft 进入世界后执行：
+<ul>
+<li><code>/probejs dump</code>（生成补全所需文件）</li>
+</ul>
+</li>
+<li>使用 VS Code 打开 <code>.minecraft</code> 文件夹。</li>
+<li>若补全未刷新：在 VS Code 按 <code>F1</code>，执行 “TypeScript: Restart TS server”。</li>
+<li>若需要显示图标（部分版本/插件组合需要）：执行 <code>/iconexporter export</code> 后重启 VS Code。</li>
+</ol>
+<h3> 3.2 生成文件在哪里</h3>
+<p>ProbeJS 的输出通常位于 <code>kubejs/probe/</code> ，其中包含缓存与 <code>generated/*.d.ts</code> 类型声明文件。</p>
+<h2> 4. 基础代码示例：删除一个合成配方（server_scripts）</h2>
+<p>下面是一个最经典、也最适合入门的示例：删除指定输出物品的合成配方。</p>
+<p>示例来源：<a href="https://github.com/246859/kubejs_example/blob/main/server_scripts/remove_recipes.js#L1-L15" target="_blank" rel="noopener noreferrer">remove_recipes.js</a></p>
+<div class="language-javascript line-numbers-mode" data-ext="js"><div class="line-numbers" aria-hidden="true"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><p>理解要点：</p>
+<ul>
+<li><code>ServerEvents.recipes</code>：配方加载阶段的回调</li>
+<li><code>event.remove({ output: 'mod:item' })</code>：按输出物品移除配方</li>
+</ul>
+<h2> 5. 进阶代码示例：全服僵尸活动（server + client + startup）</h2>
+<p>一个更接近“插件开发”的案例是“全服活动系统”，它通常会同时涉及：</p>
+<ul>
+<li>事件监听（击杀事件、玩家登录事件）</li>
+<li>自定义指令注册（start/stop/end/status/top/list/me）</li>
+<li>数据存储与加载（跨重启保持状态与榜单）</li>
+<li>执行游戏内命令（say、tellraw、scoreboard、title 等）</li>
+<li>全局配置入口（startup_scripts 提供开关与参数）</li>
+<li>客户端渲染（HUD 与排行榜）</li>
+<li>客户端/服务端通信（服务端推送数据到客户端渲染）</li>
+</ul>
+<p>参考实现（本整合包）：</p>
+<ul>
+<li>配置入口：<a href="https://github.com/246859/kubejs_example/blob/main/startup_scripts/zombie_activity_config.js" target="_blank" rel="noopener noreferrer">zombie_activity_config.js</a></li>
+<li>服务端逻辑：<a href="https://github.com/246859/kubejs_example/blob/main/server_scripts/zombie_activity.js" target="_blank" rel="noopener noreferrer">zombie_activity.js</a></li>
+<li>客户端渲染：<a href="https://github.com/246859/kubejs_example/blob/main/client_scripts/zombie_activity_client.js" target="_blank" rel="noopener noreferrer">zombie_activity_client.js</a></li>
+</ul>
+<p>拆解要点（便于复用为其它活动/插件）：</p>
+<ol>
+<li>配置层（startup_scripts）</li>
+</ol>
+<ul>
+<li><code>global.xxxConfig</code> 作为唯一配置入口</li>
+<li>启动时读配置；活动开始时把关键配置写入 state（例如 targetKills）保证“本次活动一致性”</li>
+</ul>
+<ol start="2">
+<li>服务端层（server_scripts）</li>
+</ol>
+<ul>
+<li>通过 <code>server.persistentData</code> 持久化活动状态与榜单数据</li>
+<li>通过 <code>ServerEvents.commandRegistry</code> 注册指令，统一入口做权限与来源区分（玩家/命令方块）</li>
+<li>通过 <code>ServerEvents.tick</code> 做节流同步，把 HUD/榜单数据推送给客户端</li>
+</ul>
+<ol start="3">
+<li>客户端层（client_scripts）</li>
+</ol>
+<ul>
+<li>通过 <code>NetworkEvents.dataReceived</code> 接收服务端推送的 JSON 数据</li>
+<li>通过 <code>ClientEvents.paintScreen</code> 进行纯渲染：HUD 文本 + 右侧 TopN 列表</li>
+</ul>
+<h3> 5.1 配置入口（startup_scripts）：global 配置与参数约定</h3>
+<p>配置文件示例：<a href="https://github.com/246859/kubejs_example/blob/main/startup_scripts/zombie_activity_config.js#L1-L17" target="_blank" rel="noopener noreferrer">zombie_activity_config.js</a></p>
+<div class="language-javascript line-numbers-mode" data-ext="js"><div class="line-numbers" aria-hidden="true"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><p>要点：</p>
+<ul>
+<li><code>enabled</code>：总开关，用于控制脚本是否注册事件/指令</li>
+<li><code>totalTargetKills</code>：活动目标（会在每次 start 时写入 state，避免活动中途修改配置导致本次活动目标漂移）</li>
+<li><code>topN</code>：榜单展示数量，影响客户端 TopN 与 <code>/zombie_activity top</code></li>
+<li><code>rewardObjective/rewardByRank</code>：结算时用于 <code>scoreboard players add</code> 的目标与分值映射</li>
+</ul>
+<h3> 5.2 服务端主入口：总开关与运行态 state</h3>
+<p>服务端脚本：<a href="https://github.com/246859/kubejs_example/blob/main/server_scripts/zombie_activity.js#L4-L46" target="_blank" rel="noopener noreferrer">zombie_activity.js</a></p>
+<div class="language-javascript line-numbers-mode" data-ext="js"><div class="line-numbers" aria-hidden="true"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><p>要点：</p>
+<ul>
+<li>“enabled=false 时直接 return” 可以保证不会注册任何事件/指令，避免无用开销与误触发</li>
+<li><code>state</code> 是活动运行态，属于高内聚的核心数据结构：统计、榜单、结算、同步都围绕它展开</li>
+</ul>
+<h3> 5.3 数据持久化：server.persistentData（跨重启保留）</h3>
+<p>核心函数：<a href="https://github.com/246859/kubejs_example/blob/main/server_scripts/zombie_activity.js#L178-L217" target="_blank" rel="noopener noreferrer">saveToPersistentData</a>、<a href="https://github.com/246859/kubejs_example/blob/main/server_scripts/zombie_activity.js#L219-L256" target="_blank" rel="noopener noreferrer">loadFromPersistentData</a></p>
+<div class="language-javascript line-numbers-mode" data-ext="js"><div class="line-numbers" aria-hidden="true"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><p>要点：</p>
+<ul>
+<li><code>server.persistentData</code> 属于世界存档级别持久化，适合存活动状态与榜单数据</li>
+<li><code>targetKills</code> 同样持久化，保证服务器重启后“本次活动目标值”保持一致</li>
+</ul>
+<h3> 5.4 事件监听：击杀统计与登录建档</h3>
+<p>击杀事件入口：<a href="https://github.com/246859/kubejs_example/blob/main/server_scripts/zombie_activity.js#L602-L606" target="_blank" rel="noopener noreferrer">EntityEvents.death</a></p>
+<div class="language-javascript line-numbers-mode" data-ext="js"><div class="line-numbers" aria-hidden="true"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><p>登录事件入口：<a href="https://github.com/246859/kubejs_example/blob/main/server_scripts/zombie_activity.js#L597-L600" target="_blank" rel="noopener noreferrer">PlayerEvents.loggedIn</a></p>
+<div class="language-javascript line-numbers-mode" data-ext="js"><div class="line-numbers" aria-hidden="true"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><p>要点：</p>
+<ul>
+<li>统计逻辑集中在 <code>ZombieActivity.onZombieDeath</code>，事件层只负责把事件“转交”</li>
+<li>登录时 <code>ensurePlayerRecord</code> 会建档，保证“活动期间登录过但未击杀”的玩家也能在榜单中显示为 0</li>
+</ul>
+<h3> 5.5 自定义指令：commandRegistry 注册 start/stop/end/status/top/list/me</h3>
+<p>指令注册入口：<a href="https://github.com/246859/kubejs_example/blob/main/server_scripts/zombie_activity.js#L611-L716" target="_blank" rel="noopener noreferrer">commandRegistry</a></p>
+<div class="language-javascript line-numbers-mode" data-ext="js"><div class="line-numbers" aria-hidden="true"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><p>要点：</p>
+<ul>
+<li><code>requires(src =&gt; src.hasPermission(2))</code> 控制 OP 权限</li>
+<li><code>start/stop/end</code> 分离职责：stop 只关闭；end 会结算发奖；达成目标也会触发结算</li>
+</ul>
+<h3> 5.6 执行游戏内命令：say / tellraw / title / scoreboard</h3>
+<p>统一封装示例：<a href="https://github.com/246859/kubejs_example/blob/main/server_scripts/zombie_activity.js#L58-L66" target="_blank" rel="noopener noreferrer">tellPlayer</a></p>
+<div class="language-javascript line-numbers-mode" data-ext="js"><div class="line-numbers" aria-hidden="true"><div class="line-number"></div><div class="line-number"></div></div></div><p>发奖示例：<a href="https://github.com/246859/kubejs_example/blob/main/server_scripts/zombie_activity.js#L287-L303" target="_blank" rel="noopener noreferrer">awardTopN</a></p>
+<div class="language-javascript line-numbers-mode" data-ext="js"><div class="line-numbers" aria-hidden="true"><div class="line-number"></div></div></div><p>要点：</p>
+<ul>
+<li>KubeJS 中很多“效果”最终落到游戏指令，封装可以减少重复与耦合</li>
+<li><code>tellraw</code> 用于私聊输出（例如 status/top/list），<code>say</code> 用于公屏广播（例如结算播报）</li>
+</ul>
+<h3> 5.7 客户端/服务端通信：sendData + NetworkEvents.dataReceived</h3>
+<p>服务端推送入口：<a href="https://github.com/246859/kubejs_example/blob/main/server_scripts/zombie_activity.js#L135-L147" target="_blank" rel="noopener noreferrer">sendClientSyncToPlayer</a></p>
+<div class="language-javascript line-numbers-mode" data-ext="js"><div class="line-numbers" aria-hidden="true"><div class="line-number"></div></div></div><p>客户端接收入口：<a href="https://github.com/246859/kubejs_example/blob/main/client_scripts/zombie_activity_client.js#L60-L69" target="_blank" rel="noopener noreferrer">dataReceived</a></p>
+<div class="language-javascript line-numbers-mode" data-ext="js"><div class="line-numbers" aria-hidden="true"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><p>要点：</p>
+<ul>
+<li>服务端是“权威数据源”：统计、榜单、结算都在服务端</li>
+<li>客户端只负责“显示”，避免出现客户端与服务端数据不一致</li>
+</ul>
+<h3> 5.8 客户端渲染：paintScreen 绘制 HUD 与 TopN</h3>
+<p>渲染入口：<a href="https://github.com/246859/kubejs_example/blob/main/client_scripts/zombie_activity_client.js#L71-L79" target="_blank" rel="noopener noreferrer">paintScreen</a></p>
+<div class="language-javascript line-numbers-mode" data-ext="js"><div class="line-numbers" aria-hidden="true"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><p>要点：</p>
+<ul>
+<li>通过 <code>event.inventory</code> 过滤背包界面，减少遮挡</li>
+<li>HUD 与 TopN 分函数绘制，提高可维护性与可读性</li>
+</ul>
+<hr>
+<h2> 6. 常见坑（实战经验）</h2>
+<ol>
+<li>客户端只渲染，不要当服务器用</li>
+</ol>
+<ul>
+<li>客户端数据可能不完整、可被修改；排行榜/奖励等必须以服务端为准。</li>
+</ul>
+<ol start="2">
+<li>版本/加载器不匹配</li>
+</ol>
+<ul>
+<li>先确认 MC 版本 → 加载器 → 再选 KubeJS/Rhino/Architectury 对应文件。</li>
+</ul>
+<hr>
+<p>本指南可继续扩展“ProbeJS 查事件/类型的速查法”“脚本项目结构与日志规范”“常用事件与配方写法速查”等章节，以便在整合包协作维护时更易复用与交接。</p>
+]]></content:encoded>
+      <enclosure url="https://kubejs.com/img/logo/title.png" type="image/png"/>
+    </item>
     <item>
       <title>Encode/Gob</title>
       <link>https://246859.github.io/my-blog-giscus/posts/code/go/encode_gob.html</link>
