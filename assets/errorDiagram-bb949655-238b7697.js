@@ -1,1 +1,0 @@
-import{aC as r}from"./mermaid.core-2f4b1a5c.js";import"./app-fdbfc64e.js";import"./framework-b5ea9e64.js";const e=()=>"",t=e,p={db:{clear:()=>{}},styles:t,renderer:r,parser:{parser:{yy:{}},parse:()=>{}},init:()=>{}};export{p as diagram};
