@@ -13,7 +13,7 @@ tag:
 
 # 在Pypi上发布自己的项目
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202406101805061.png)
+![](/img/202406101805061.png)
 <!-- more -->
 ---
 最近在用到一个python库的时候，发现了一个bug，看了看原仓库上次更新都是2022年了，估计我提了PR也不会被合并，于是我打算自己修复发布成一个新的包，此前没有了解过这些方面的知识，于是顺便写了这篇文章做一个记录。
@@ -28,7 +28,7 @@ tag:
 
 第一步是在PyPI上注册一个自己的账号，然后申请一个API Token，这个Token就是专门用来上传软件包的。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202406101815258.png)
+![](/img/202406101815258.png)
 
 你可以在`username/Account settings/API tokens`位置找到有关Token的内容，现在的话申请Token必须要2FA认证，可以用自己喜欢的2FA应用来完成认证，在成功创建后，Token只会显示一次，为了后续方便使用，建议将其保存到本地的文件中，保存位置为`user/.pypirc`文件中。
 

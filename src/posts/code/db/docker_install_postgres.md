@@ -13,7 +13,7 @@ tag:
 
 # Docker上安装PostgreSql
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202310111522417.png)
+![](/img/202310111522417.png)
 <!-- more -->
 ---
 
@@ -28,7 +28,7 @@ tag:
 
 首先在dockerhub看看镜像[postgres - Official Image | Docker Hub](https://hub.docker.com/_/postgres)
 
-<img src="https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202310111516192.png" alt="" style="zoom: 50%;" />
+<img src="/img/202310111516192.png" alt="" style="zoom: 50%;" />
 
 一看postgresql的维护版本这么多，不知道选什么就选最稳的`11`。
 
@@ -190,7 +190,7 @@ host 	all				all 			0.0.0.0/0 				md5
 docker restart postg11
 ```
 
-<img src="https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202310111643870.png" style="zoom: 80%;" />
+<img src="/img/202310111643870.png" style="zoom: 80%;" />
 
 
 然后就可以连接成功了。

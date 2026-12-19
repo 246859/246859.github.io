@@ -11,7 +11,7 @@ tag:
   - 对象存储
 ---
 # Typora配合图床搭建教程
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/wallhaven-953v9d.png)
+![](/img/wallhaven-953v9d.png)
 
 Typora配合搭建完毕后的图床，可以有效的解决的md文件的图片引用问题。
 
@@ -32,19 +32,19 @@ Typroa是一款很流行的Markdown编辑器，但是苦图片引用问题久矣
 
 PicGo下载：[Molunerfinn/PicGo: A simple & beautiful tool for pictures uploading built by vue-cli-electron-builder (github.com)](https://github.com/Molunerfinn/PicGo#下载安装)
 
-![image-20230324201548045](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/image-20230324201548045.png)
+![image-20230324201548045](/img/image-20230324201548045.png)
 
 
 
 下载完成后，打开是下面这个样子。
 
-![image-20230324201612971](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/image-20230324201612971.png)
+![image-20230324201612971](/img/image-20230324201612971.png)
 
 
 
 这个是最简陋的版本，一个个手动上传肯定是很累的，这里打开Typora的设置（如果是其他Markdown编辑器应该也是同理）
 
-![image-20230324201808929](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/image-20230324201808929.png)
+![image-20230324201808929](/img/image-20230324201808929.png)
 
 
 
@@ -60,7 +60,7 @@ PicGo下载：[Molunerfinn/PicGo: A simple & beautiful tool for pictures uploadi
 
 首先需要创建一个**公开**的仓库，不公开访问不了，名称建议英文，最好不要带特殊符号。
 
-![image-20230324202452126](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/image-20230324202452126.png)
+![image-20230324202452126](/img/image-20230324202452126.png)
 
 
 
@@ -68,13 +68,13 @@ PicGo下载：[Molunerfinn/PicGo: A simple & beautiful tool for pictures uploadi
 
 接下来要获取私人令牌
 
-![image-20230324202548316](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/image-20230324202548316.png)
+![image-20230324202548316](/img/image-20230324202548316.png)
 
 
 
 在个人设置中创建一个私人令牌。
 
-![image-20230324202639749](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/image-20230324202639749.png)
+![image-20230324202639749](/img/image-20230324202639749.png)
 
 描述随意，建议只放开这几个权限，生成后记住你的私人令牌。
 
@@ -84,19 +84,19 @@ PicGo下载：[Molunerfinn/PicGo: A simple & beautiful tool for pictures uploadi
 
 
 
-![image-20230324202915702](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/image-20230324202915702.png)
+![image-20230324202915702](/img/image-20230324202915702.png)
 
 
 
 等待安装完毕后，在图床设置中填写gitee的配置项
 
-![image-20230324203304435](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/image-20230324203304435.png)
+![image-20230324203304435](/img/image-20230324203304435.png)
 
 
 
 完成后点击确认，并设置为默认图床，然后到上传区测试结果即可
 
-![image-20230324205101674](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202303242051716.png)
+![image-20230324205101674](/img/202303242051716.png)
 
 
 
@@ -108,13 +108,13 @@ PicGo下载：[Molunerfinn/PicGo: A simple & beautiful tool for pictures uploadi
 
 ### 申请密钥
 
-![image-20230324203515364](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/image-20230324203515364.png)
+![image-20230324203515364](/img/image-20230324203515364.png)
 
 
 
 然后前往密钥界面
 
-![image-20230324203613705](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/image-20230324203613705.png)
+![image-20230324203613705](/img/image-20230324203613705.png)
 
 
 
@@ -130,13 +130,13 @@ PicGo下载：[Molunerfinn/PicGo: A simple & beautiful tool for pictures uploadi
 
 ### 填写配置
 
-![image-20230324203822706](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/image-20230324203822706.png)
+![image-20230324203822706](/img/image-20230324203822706.png)
 
 
 
 填写完配置项后确认并设置为默认图床，然后在上传区测试即可。
 
-![image-20230324203857990](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/image-20230324203857990.png)
+![image-20230324203857990](/img/image-20230324203857990.png)
 
 
 

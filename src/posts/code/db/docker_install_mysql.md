@@ -13,7 +13,7 @@ tag:
 
 # Docker上安装Mysql
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202310111830040.png)
+![](/img/202310111830040.png)
 <!-- more -->
 ---
 
@@ -192,4 +192,4 @@ mysql> flush privileges;
 
 然后再用navicat连接
 
-<img src="https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202310111949722.png" style="zoom:50%;" />
+<img src="/img/202310111949722.png" style="zoom:50%;" />

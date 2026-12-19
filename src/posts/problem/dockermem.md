@@ -21,7 +21,7 @@ tag:
 ---
 此前接了一个开发饥荒虚拟容器管理平台的项目，其中有一个功能就是实时显示容器的内存使用状况，后来奇怪的发现容器的内存趋势图在容器创建后的5分钟内达到了几乎100%
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202306292022189.png)
+![](/img/202306292022189.png)
 
 初次遇到这个问题，百思不得其解，以为是自己程序的编写错误，后来在容器中`top`了一下发现真实占用可能就40%左右。后面去翻阅了docker cli计算内存占用的源代码，[Docker Cli 计算内存源代码地址](https://github.com/moby/moby/blob/eb131c5383db8cac633919f82abad86c99bffbe5/cli/command/container/stats_helpers.go#LL110C62-L110C62)，逻辑基本上是一致，那么只剩一种可能，这的确就是docker的bug。
 

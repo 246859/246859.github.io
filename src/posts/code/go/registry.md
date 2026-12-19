@@ -13,7 +13,7 @@ tag:
 
 # go语言操作windows注册表
 
-<img src="https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202407241437452.png" style="zoom:200%;" />
+<img src="/upload/202407241437452.png" style="zoom:200%;" />
 
 <!-- more -->
 ---
@@ -141,7 +141,7 @@ func main() {
 
 成功后效果如下
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202407241536810.png)
+![](/upload/202407241536810.png)
 
 ### 删除
 

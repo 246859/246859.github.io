@@ -20,7 +20,7 @@ export default hopeTheme({
         medias: {
             GitHub: "https://github.com/246859",
             QQ: "tencent://AddContact/?fromId=45&fromSubId=1&subcmd=all&uin=2633565580&website=www.oicqzone.com",
-            wechat: "https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/wechat.png",
+            wechat: "/img/wechat.png",
             Steam: "https://steamcommunity.com/profiles/76561199091820373/",
             Email: "mailto:2633565580@qq.com",
         },

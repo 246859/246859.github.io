@@ -40,15 +40,15 @@ tag:
 
 首先在Goland运行配置里新建一个Go Build配置，然后选择Run On SSH
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202305151710958.png)
+![](/img/202305151710958.png)
 
 输入Host和要登录的用户名
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202305151711615.png)
+![](/img/202305151711615.png)
 
 登录成功后Goland会尝试执行`which go`命令，也许会失败，不过这并不影响，后面自己指定就行。再然后才是远程开发的重要配置
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202305151714447.png)
+![](/img/202305151714447.png)
 
 - `Project path on target`：该目录是后续操作的项目根目录，后续Goland自动上传的文件都会位于该目录下
 - `Go Executable`：go二进制文件，该二进制文件并不是自己项目的二进制文件，而是go源代码的二进制文件，通常位于`$GOROOT/bin/`目录下
@@ -58,23 +58,23 @@ tag:
 
 完成后如下
 
-![image-20230515172036551](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202305151720594.png)
+![image-20230515172036551](/img/202305151720594.png)
 
 
 
 然后再Go Build中记得勾选 `Build on remote target`，这样上面的配置才会生效
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202305151723033.png)
+![](/img/202305151723033.png)
 
 ## Go Remote配置
 
 在运行配置中新建Go Remote
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202305151725871.png)
+![](/img/202305151725871.png)
 
 然后填写你的调试服务器IP和端口
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202305151725949.png)
+![](/img/202305151725949.png)
 
 调试服务器就是dlv，如果在远程服务器中已经安装好了go环境，直接执行以下命令即可安装dlv
 

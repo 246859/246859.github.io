@@ -13,7 +13,7 @@ tag:
 
 # Docker部署Elastic Stack8.x实践
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202409062109276.webp)
+![](/upload/202409062109276.webp)
 
 <!-- more -->
 ---
@@ -27,7 +27,7 @@ tag:
 - [Kibana](https://github.com/elastic/kibana) - elasticsearch的web UI界面
 - [Beats](https://www.elastic.co/cn/beats) - 数据采集器，位于客户端侧，负责将收集到的数据发送到管道中（非必需）
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202409111607921.png)
+![](/upload/202409111607921.png)
 
 beats的种类有很多，下面这些是官方开发的：
 
@@ -84,7 +84,7 @@ ELK这几个组件建议版本一致，且以Elasticsearch为准，否则可能�
 
 先去DockerHub看看版本，然后再决定统一使用哪一个，十分不推荐使用`latest`版本（官方也不建议），原因上面已经说过了。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202409062116576.png)
+![](/upload/202409062116576.png)
 
 
 
@@ -129,7 +129,7 @@ $ docker run -it \
 
 elasticsearch的最低运行内存建议是256M（Java写的东西都挺吃内存），这里我们直接设置为1G（通过`-m` 可以直接限制容器内存，这样就无需指定JVM内存），启动完毕后，会输出一大段JSON日志，注意看下有没有报错，不过可读性不是很高，如果最后成功了，会有如下的输出，它会显示生成的密码和Enrollment Token，如图。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202409111432223.png)
+![](/upload/202409111432223.png)
 
 密码
 
@@ -307,25 +307,25 @@ Your verification code is:  396 49
 
 kibana告诉我们要去`http://0.0.0.0:5601/?code=396495`访问管理界面，如下图，将之前得到的Token填入其中，过期了需要按照之前的方法重置。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202409091553925.png)
+![](/upload/202409091553925.png)
 
 
 
 正在加载
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202409141135615.png)
+![](/upload/202409141135615.png)
 
 
 
 再然后就需要登陆，用户密码就是之前Elastic生成的。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202409091557951.png)
+![](/upload/202409091557951.png)
 
 
 
 进入主界面如下，代表着启动成功。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202409091603245.png)
+![](/upload/202409091603245.png)
 
 
 
@@ -402,7 +402,7 @@ $ docker run -d \
 
 再次访问页面，看看能否登陆，能正常登陆就行，界面也变成了中文。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202409111055900.png)
+![](/upload/202409111055900.png)
 
 
 
@@ -569,7 +569,7 @@ $ docker run -d \
 
 如果你安装成功了，此时在Kibana中查看的集群状态就应该如下所示
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202409112200949.png)
+![](/upload/202409112200949.png)
 
 
 
@@ -729,7 +729,7 @@ $ curl http://localhost:8080/log
 
 此时打开Kibana，访问`http://127.0.0.1:5601/app/management/data/index_management/indices`，可以看到之前在`logstash`中`output`配置的索引，显示有17个文档
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202409112111678.png)
+![](/upload/202409112111678.png)
 
 
 
@@ -1513,13 +1513,13 @@ writing log into /usr/server/logs/server.log
 
 
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202409141807623.png)
+![](/upload/202409141807623.png)
 
 
 
 然后我们就可以看到日志对应的文档
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202409141809889.png)
+![](/upload/202409141809889.png)
 
 
 

@@ -13,7 +13,7 @@ tag:
 
 # Maxwell同步MySQL数据到ELK
 
-<img src="https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202409201602228.png" style="zoom:150%;" />
+<img src="/upload/202409201602228.png" style="zoom:150%;" />
 
 <!-- more -->
 ---
@@ -76,7 +76,7 @@ CONTAINER ID   IMAGE                     COMMAND                   CREATED      
 
 我们将maxwell与mysql安装在同一台虚拟机，先在Dockerhub查看最新版本的tag
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202409192038996.png)
+![](/upload/202409192038996.png)
 
 将对应的镜像拉下来
 
@@ -280,13 +280,13 @@ $ docker restart logstash
 
 登陆Kibana，查看索引情况，可以看到四张表的数据都被同步过来了。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202409201520656.png)
+![](/upload/202409201520656.png)
 
 
 
 查看servers索引中的其中一个文档，里面的`data`字段就是mysql中的一行数据，`type`表示的是操作类型
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202409201522955.png)
+![](/upload/202409201522955.png)
 
 至此就完成了。
 

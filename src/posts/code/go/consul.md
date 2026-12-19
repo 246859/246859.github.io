@@ -13,7 +13,7 @@ tag:
 
 # Consul - 服务注册与发现
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202409231333159.png)
+![](/upload/202409231333159.png)
 
 <!-- more -->
 ---
@@ -130,7 +130,7 @@ $ consul agent -dev -bind=192.168.48.141 -data-dir=/tmp/consul -ui -node=dev01
 
 当成功运行后，访问`127.0.0.1:8500`，就可以浏览Web界面。
 
-<img src="https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202308251740238.png"  />
+<img src="/img/202308251740238.png"  />
 
 dev01的图标是一个星星，就说明它是leader节点。
 
@@ -150,7 +150,7 @@ consul force-leave
 
 ## 概念
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202409231335514.svg)
+![](/upload/202409231335514.svg)
 
 这是一张consul集群的示意图，图中分为了两部分，控制面和数据面。consul只负责控制面，分为服务集群和客户端，服务集群中又分为追随者和领导者，总体而言，图中consul集群就构成了一个数据中心。下面对一些术语进行讲解
 
@@ -178,7 +178,7 @@ gossip，raft选举，并且要存储数据，server越多，通信成本越高�
 
 下面搭建一个简单的consul多节点集群示例，先准备四台虚拟机
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202409231336088.png)
+![](/upload/202409231336088.png)
 
 四台虚拟机中，三个server，一个client，官方建议server的数量最好是奇数，并且最好大于等于三个。这里将vm00-vm02作为server，vm03作为client，
 
@@ -246,7 +246,7 @@ client01  192.168.48.141:8301  alive   client  1.16.1  2         dc1  default   
 - Partition，节点隶属的分区，属于企业版功能，每个节点只能与同一分区的节点进行通信
 - Segment，节点隶属的网段，属于企业版功能
 
-<img src="https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202308251814336.png"  />
+<img src="/img/202308251814336.png"  />
 
 同样的，如果想要一个节点退出，应该使用`consul leave`让节点优雅退出，并通知其他节点自己将要退出，对于多节点的情况下，节点的优雅退出尤为重要，因为这关系到数据的一致性。
 
@@ -280,7 +280,7 @@ $ curl http://192.168.48.140:8500/v1/kv/sys_confg
 
 准备五台虚拟机，vm00-vm02是上一个示例的集群，属于dc1数据中心，不去动它，vm03-vm04属于dc2数据中心，数据中心在agent启动时，默认为dc1。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202409231336782.png)
+![](/upload/202409231336782.png)
 
 ::: tip
 
@@ -368,7 +368,7 @@ Error! No key exists at: name
 
 ## 服务注册与发现
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202409231336023.png)
+![](/upload/202409231336023.png)
 
 consul服务注册的方式有两种，配置文件注册和API注册。为了方便进行测试，这里事先准备一个Hello
 World服务（gRPC文章中的示例），部署两份，分别在不同的位置。配置文件注册的方式可以前往[Register external services with Consul service discovery | Consul | HashiCorp Developer](https://developer.hashicorp.com/consul/tutorials/developer-discovery/service-registration-external-services#start-the-consul-agent)

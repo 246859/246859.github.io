@@ -27,7 +27,7 @@ tag:
 
 在日志这一块，看到了这么个东西，类似一串js代码，后面去看了下数据库，不看不得了，一看吓一跳，数据库里很多表的字段内容都被纂改了
 
-<img src="https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202309221547220.png" style="zoom:50%;" />
+<img src="/img/202309221547220.png" style="zoom:50%;" />
 
 完整内容如下
 ```

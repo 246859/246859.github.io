@@ -13,7 +13,7 @@ tag:
 
 # Rust安装
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202312061513880.png)
+![](/img/202312061513880.png)
 <!-- more -->
 ---
 在这之前早已听说过rust的大名，虽然我在知乎上看到的rust貌似都是负面的评价？不过也看到了许多由Rust编写的工具，在了解到Rust的一些设计理念后，觉得有些方面做的要比Go好，就打算来试一试。
@@ -28,15 +28,15 @@ tag:
 
 学习语言的第一步就是就是安装它，这一块rust做的确实挺好的，官网的中文支持也非常好，有一个专门负责语言自身的安装工具：rustup，所以我们只需要下载rustup就行了。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202312061514947.png)
+![](/img/202312061514947.png)
 
 在此之前还需要下载MSVC也就是[Microsoft C++ 生成工具](https://visualstudio.microsoft.com/zh-hans/visual-cpp-build-tools/)，没有它的话就没法编译。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202408102125583.png)
+![](/upload/202408102125583.png)
 
 然后再下载rustup-init.exe，点击执行后是一个命令行，新手的话选默认安装即可，熟悉之后再自定义安装，然后它就会帮你安装好rust和cargo，并且配置环境变量。如果遇到下载缓慢问题，安装[镜像](#镜像)部分配置即可。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202408102130005.png)
+![](/upload/202408102130005.png)
 
 组件安装成功后，执行如下命令确认安装成功
 
@@ -86,7 +86,7 @@ git-fetch-with-cli = true
 
 使用vscode的话要下载rust拓展，建议下载`rust-analyzer`，这是社区的rust插件，官方的已经不维护了。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202312061524391.png)
+![](/img/202312061524391.png)
 
 如果是rustover的话基本上就是开箱即用。
 
@@ -187,7 +187,7 @@ $ cargo doc --open
 
 它还会为将你项目所有依赖的文档整合到一起，如下图
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202408121925112.png)
+![](/upload/202408121925112.png)
 
 
 

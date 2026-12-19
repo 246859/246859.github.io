@@ -12,7 +12,7 @@ tag:
   - Golang
 ---
 # AutoToolBox
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/toolbox.png)
+![](/img/toolbox.png)
 
 一个用Go编写的小工具 - Windows下ToolBox菜单自动生成器
 <!-- more -->

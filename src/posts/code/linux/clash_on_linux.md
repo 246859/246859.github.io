@@ -13,7 +13,7 @@ tag:
 
 # 在Linux上使用clash
 
-<img src="https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202312021437923.png"  />
+<img src="/img/202312021437923.png"  />
 
 <!-- more -->
 ---
@@ -29,7 +29,7 @@ clash是用go编写的，一大好处就是安装非常方便，因为除了一�
 
 从release中找到最新版，然后找到对应的版本。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202309141836378.png)
+![](/img/202309141836378.png)
 
 wget下载到本地
 ```sh

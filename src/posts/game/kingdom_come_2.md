@@ -12,7 +12,7 @@ tag:
 
 # 天国拯救2
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202502191057489.jpg)
+![](/upload/202502191057489.jpg)
 
 一代故事的延续，亨利故事的结束
 

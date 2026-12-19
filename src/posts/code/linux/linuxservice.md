@@ -11,7 +11,7 @@ tag:
 
 # ubuntu自定义系统服务
 
-<img src="https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202310111508436.png" style="zoom: 150%;" />
+<img src="/img/202310111508436.png" style="zoom: 150%;" />
 
 
 <!-- more -->

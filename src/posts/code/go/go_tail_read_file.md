@@ -14,7 +14,7 @@ tag:
 
 # Go语言实现按照行数逆序读取文件 - 模拟tail命令
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202404152051856.png)
+![](/img/202404152051856.png)
 <!-- more -->
 ---
 

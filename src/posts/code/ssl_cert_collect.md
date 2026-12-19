@@ -13,7 +13,7 @@ tag:
 
 # 免费SSL证书申请
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202404121531323.jpg)
+![](/img/202404121531323.jpg)
 <!-- more -->
 ---
 如果想要让你的网站在公网中正常访问，SSL绝对是不可或缺的部分，没有SSL的话浏览器甚至会直接警告不要访问，搜索引擎的权重也会降低。对于个人开发者而言，如果只是部署一些文档或测试网站，购买昂贵的SSL证书并不是一个好的选择，所以这里收集了一系列SSL证书免费申请的网站，以供白嫖参考，下面是内容都是从免费证书的角度出发的，不具备商业参考性。
@@ -24,7 +24,7 @@ tag:
 
 这是一家很老牌的免费SSL证书颁发机构，他们的宗旨就是促进互联网向HTTPS发展。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202404121558230.png)
+![](/img/202404121558230.png)
 
 官网：[Let's Encrypt - 免费的SSL/TLS证书 (letsencrypt.org)](https://letsencrypt.org/zh-cn/)
 
@@ -40,7 +40,7 @@ tag:
 
 腾讯云是国内的一家云服务大厂，提供很多各种各样的云服务，其中包括SSL证书。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202404121559166.png)
+![](/img/202404121559166.png)
 
 官网：[概览 - SSL 证书 - 腾讯云 (tencent.com)](https://console.cloud.tencent.com/certoverview)
 
@@ -56,7 +56,7 @@ tag:
 
 阿里云同样提供免费的SSL证书，相比腾讯云就一般般了
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202404121616141.png)
+![](/img/202404121616141.png)
 
 缺点：个人用户免费证书只有20个，不支持根证书下载，证书有效期3个月，国内其它的云厂商大都类似
 
@@ -66,7 +66,7 @@ tag:
 
 OHTTPS 致力于为用户提供 零门槛、简单、高效 的HTTPS证书服务，它基于Let‘s Eencrypt，我的评价是神中神。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202404121635289.png)
+![](/img/202404121635289.png)
 
 优点：可视化界面，自动化管理，并且是完全支持免费证书（单域名，多域名，泛域名），对于个人开发者来说算没有缺点了，唯一能算的就是证书有效期只有3个月，但是它支持自动更新，所以也就不是问题，并且还支持对接国内的云服务商。
 

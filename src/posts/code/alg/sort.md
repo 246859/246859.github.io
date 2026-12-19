@@ -10,7 +10,7 @@ tag:
 
 # 经典排序算法
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202312081421944.png)
+![](/img/202312081421944.png)
 
 <!-- more -->
 ---
@@ -468,7 +468,7 @@ func ShellSort[T any](s []T, less func(a, b T) bool) {
 
 还有其它非常多的序列，前往：[Shellsort - Wikipedia](https://en.wikipedia.org/wiki/Shellsort#Gap_sequences)了解更多（注意必须是英文维基，中文根本没有这么详细的介绍）。Hibbard实现代码如下，步长序列采用打表的方式记录，不需要每次都来计算步长序列。步长序列本身计算非常简单，难的是求证过程，笔者受限于数学水平，无法在此做出解答。由于序列的增长本身就是次方级别，当增长到数值溢出时的上一个步长就是最大步长了，这样就可以得到一个对于任意长度的切片都适用的步长序列。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202312091801009.png)
+![](/img/202312091801009.png)
 
 ```go
 var HibbardGaps = []int{
@@ -510,7 +510,7 @@ func ShellSortHibbard[T any](s []T, less func(a, b T) bool) {
 
 对于Sedgewick序列，则有如下两个公式
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202312091728295.png)
+![](/img/202312091728295.png)
 
 第二个公式要分奇偶情况，这里选择第一个公式，依旧选择打表实现。
 
@@ -1200,27 +1200,27 @@ func partition(nums []int, l, r int) {
 
 `[l, lt-1]`表示小于基准值的范围，`[gt, r]`表示大于基准值的范围，`[lt, i]`就是等于基准值的范围。举一个例子，如下图
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202401261511519.png)
+![](/img/202401261511519.png)
 
 我们的任务是将小于基准值的移动到数组左边，大于基准值的移动到右边，所以`i`不断遍历数组。当`i`指向的元素小于基准值时，右移`lt`一位
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202401261516880.png)
+![](/img/202401261516880.png)
 
 此时`i`指向元素2，等于基准值于是跳过
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202401261517300.png)
+![](/img/202401261517300.png)
 
 现在`i`指向的值是3，大于基准值，`gt`指针左移并和`i`所指的元素进行交换。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202401261519972.png)
+![](/img/202401261519972.png)
 
 但交换后的值仍然大于基准值于是继续移动`gt`指针然后再交换。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202401261521618.png)
+![](/img/202401261521618.png)
 
 此时的`i`指向了2，与基准值相同则继续移动，直到等于`gt`。最后再将基准值归位，即`lt`与`pivot`交换位置。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202401261524093.png)
+![](/img/202401261524093.png)
 
 至此，区间的划分已经完毕，接下来在进行递归时我们只需要关注左右两个区间即可，中间的就可以忽略掉，这样就起到了优化大量重复元素d
 

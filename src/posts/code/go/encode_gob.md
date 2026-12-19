@@ -11,7 +11,7 @@ tag:
   - Encoding
 ---
 # Encode/Gob
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202508292106543.png)
+![](/upload/202508292106543.png)
 
 Go标准库自带的编码库
 <!-- more -->

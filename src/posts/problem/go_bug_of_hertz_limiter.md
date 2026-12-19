@@ -13,7 +13,7 @@ tag:
 
 # 记录Hertz框架limiter的一个问题
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202403131932279.png)
+![](/img/202403131932279.png)
 
 
 <!-- more -->

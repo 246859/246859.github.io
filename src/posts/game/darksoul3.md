@@ -12,7 +12,7 @@ tag:
 
 # 黑暗之魂III：火之将熄
 
-<img src="https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202310091205455.jpg" style="zoom:150%;" />
+<img src="/img/202310091205455.jpg" style="zoom:150%;" />
 
 延续了一贯的风格，魂系列的佳作。
 

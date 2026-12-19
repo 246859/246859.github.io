@@ -14,7 +14,7 @@ tag:
 
 # 使用ip2location包转换IP地址
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202403111750936.png)
+![](/img/202403111750936.png)
 
 <!-- more -->
 ---

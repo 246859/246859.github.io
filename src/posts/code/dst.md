@@ -12,7 +12,7 @@ tag:
 
 # 在Linux搭建DST专用服务器
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202304091448764.png)
+![](/img/202304091448764.png)
 
 本文主要讲解了如何在Linux环境下搭建Dont Starve Together的专用服务器，以及一些坑。
 <!-- more -->
@@ -150,15 +150,15 @@ dontstarve  dontstarve_dedicated_server_nullrenderer  dontstarve.xpm  lib32  scr
 
 前往克雷官网，登录并注册申请服务器token
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202304092018313.png)
+![](/img/202304092018313.png)
 
 点击添加新的服务器
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202304092018095.png)
+![](/img/202304092018095.png)
 
 完成后点击下载设置，使用sftp将该文件夹传入`/home/dst/.klei/DoNotStarveTogether`目录下，这是默认的存档位置，没有这个文件夹就自行创建该文件夹。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202304092020790.png)
+![](/img/202304092020790.png)
 
 然后需要下载一个多终端管理工具screen
 
@@ -182,11 +182,11 @@ screen -R caves /home/dst/server/bin/dontstarve_dedicated_server_nullrenderer -c
 
 最后运行脚本即可，如下
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202304092026834.png)
+![](/img/202304092026834.png)
 
 当两个maser终端和caves终端都输出sim paused时，说明开服成功，进入游戏在搜索你设置的服务器名称
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202304092028986.png)
+![](/img/202304092028986.png)
 
 能够搜索到并成功进入服务器，说明服务器搭建完毕。
 

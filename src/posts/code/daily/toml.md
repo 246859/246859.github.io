@@ -12,7 +12,7 @@ tag:
 ---
 
 # TOML
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202312021115471.png)
+![](/img/202312021115471.png)
 
 为人类而生的配置文件格式
 

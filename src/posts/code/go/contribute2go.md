@@ -140,11 +140,11 @@ CLA（Contributor License Agreement），中文名为开源贡献者协议，一
 
 go是谷歌公司的产品， 向其贡献代码前就必须要签署[Google CLA](https://cla.developers.google.com/about)，如下图所示
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202408010102024.png)
+![](/upload/202408010102024.png)
 
 有个人版和企业版，对于个人版而言仅需要提供你的名字和邮件联系方式即可，如果你未签署CLA就直接提交PR，github上会有机器人来提醒你签署CLA，在此之前你的PR不会被受理。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202408010105232.png)
+![](/upload/202408010105232.png)
 
 
 
@@ -152,11 +152,11 @@ go是谷歌公司的产品， 向其贡献代码前就必须要签署[Google CLA
 
 Gerrit是谷歌开源的一个代码评审平台，可以企业自托管。go的代码审查也是用的gerrit，地址在[Go |Gerrit Code Review](https://go-review.googlesource.com/dashboard/self)，界面大致如下图。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202408010115925.png)
+![](/upload/202408010115925.png)
 
 你需要在这里注册一个账号，因为所有的PR都会被机器人转发到gerrit，负责代码审查的人员会在这里对你的代码提出规范和建议，所以不要在GitHub的PR页面做出任何回复和评论，机器人会告诉你到哪里去查看。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202408010116746.png)
+![](/upload/202408010116746.png)
 
 如果你后续需要修改代码，只需要提交到Github上即可，代码审查的工作在Gerrit上进行。
 
@@ -444,11 +444,11 @@ $ $GOROOT/bin/go test .
 
 在完成所有的修改后，将其推送到Github，然后向go仓库发起Pull Request，如下图
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202408011203739.png)
+![](/upload/202408011203739.png)
 
 过一会儿会有机器人来告诉你PR已经被转发到Gerrit
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202408011205270.png)
+![](/upload/202408011205270.png)
 
 之后的代码审查工作就是在gerrit进行，gerrit的评论也会同步到Github，不过不要在这里做出任何回复。
 
@@ -484,11 +484,11 @@ fatal: remote error: Access Denied (not available from your location)
 
 审查人员大多都是go团队的成员或者是谷歌公司的员工，以及部分社区人员组成，PR被转发到Gerrit后，如果你是第一次向Go贡献代码的话，为了避免这是垃圾邮件可能要过一段时间才会来审查的你的代码。如果有需要的话，你也可以直接指定谁来审查你的代码
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202408011510744.png)
+![](/upload/202408011510744.png)
 
 你可以在Change Info部分中指定审查人员和CC
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202408011511213.png)
+![](/upload/202408011511213.png)
 
 或者你也可以用命令行的方式
 
@@ -512,7 +512,7 @@ $ git codereview mail -r joe@golang.org -cc mabel@example.com,math-nuts@swtch.co
 
 总的来说，如果你的PR想要被合并，就必须要两名审查人员的参与，至少一个`+1`和`+2`投票才能继续流程。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202408011536498.png)
+![](/upload/202408011536498.png)
 
 对于一个PR而言，通常决定能否提交的指标下面这几个
 
@@ -523,7 +523,7 @@ $ git codereview mail -r joe@golang.org -cc mabel@example.com,math-nuts@swtch.co
 
 如果你是其他类型的修改可能会需要完成更多的CI测试，比如KCP（kokoro-CI-Passes），LP（LUCI-Passes），LTP（legacy-trybos-passes）等等，如果对应的CI测试通过了就会加分，相应的如果失败了就会扣分。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202408011541602.png)
+![](/upload/202408011541602.png)
 
 
 
@@ -531,7 +531,7 @@ $ git codereview mail -r joe@golang.org -cc mabel@example.com,math-nuts@swtch.co
 
 一般来说很少会有一次性通过的代码，审查人员会检查你代码中的逻辑错误，即便是一些注释问题也会指出来，这时候他们会留下评论，如下图所示
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202408011548843.png)
+![](/upload/202408011548843.png)
 
 如果你是通过Github机器人来与Gerrit交互的，那么你只需要将你本地的代码推送Github上就行了，机器人会自动更新修改，完成一个评论后点击Done按钮来告诉审查人员已解决。
 
@@ -541,7 +541,7 @@ $ git codereview mail -r joe@golang.org -cc mabel@example.com,math-nuts@swtch.co
 
 当所有的工作都完成且通过，没有任何异议的时候，代码就会被合并，如下图所示。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//upload/202408011543561.png)
+![](/upload/202408011543561.png)
 
 想要被顺利合并通常要花费不少时间，不要着急就对了。
 

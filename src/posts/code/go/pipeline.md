@@ -13,7 +13,7 @@ tag:
 
 # Go读取Linux命令行管道参数
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202312231144152.jpg)
+![](/img/202312231144152.jpg)
 
 <!-- more -->
 ---

@@ -11,13 +11,13 @@ tag:
 ---
 # Win10重置电脑
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202407191536182.png)
+![](/img/202407191536182.png)
 
 <!-- more -->
 ---
 我的电脑一直以来都是用的win10，因为觉得win11华而不实，除了UI界面好看点外没什么用。最近因为软件和文件安装多了看着心烦，想要把win10重置以后重新分配空间，这样来的的清净些，当我把备份做好后，准备重置时就出现了下面的提示。
 
-<img src="https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202407191536373.png" style="zoom: 80%;" />
+<img src="/img/202407191536373.png" style="zoom: 80%;" />
 
 因为我以前重置过一次，所以记得自带的重置功能是不需要外部介质（U盘之类）的，不过我也是第一次遇到这种情况，于是写下本文当作一个记录。
 
@@ -54,7 +54,7 @@ REAGENTC.EXE: 未找到 Windows RE 映像。
 
 我们需要下载win10的ISO镜像，并从中获取`Winre.wim`文件，然后复制到电脑的对应位置，这里推荐用系统库下载[MSDN系统库－致力于原版windows生态服务 (xitongku.com)](https://www.xitongku.com/index.html)，微软目前不再提供ISO镜像下载了。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202407191617009.png)
+![](/img/202407191617009.png)
 
 提取ISO中的目标文件
 
@@ -106,11 +106,11 @@ REAGENTC.EXE: 不能在启用了 BitLocker 驱动器加密的卷上启用 Window
 
 有一种情况是，电脑没有恢复分区时，重启后的蓝屏界面将不会有重置电脑的选项，如下图。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202407191734992.png)
+![](/img/202407191734992.png)
 
 首先需要确保电脑是否有恢复分区，下图中是我电脑上的分区情况，如果没有的话就需要手动创建，否则无法正常进行重置操作。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202407191734024.png)
+![](/img/202407191734024.png)
 
 恢复分区最好是和C盘在一个磁盘中，且在C盘前后，空间大小要求400MB左右，我这里给足空间直接设置了2GB（或许以后会有更新，所以预留足够的空间），NTFS，并且不需要卷标，其它全部默认设置。待分区创建完毕后就需要将其进行配置。
 

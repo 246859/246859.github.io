@@ -13,7 +13,7 @@ tag:
 
 # Docker上安装Redis
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202310111832973.png)
+![](/img/202310111832973.png)
 <!-- more -->
 ---
 
@@ -60,7 +60,7 @@ redis        7.0         4d015f1fd3b1   4 weeks ago    145MB
 
 redis默认是不允许远程连接，而且没有密码，这些需要在配置文件中指定，对应指定版本的redis需要去官网下载配置文件。
 
-<img src="https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202310112029549.png" style="zoom: 67%;" />
+<img src="/img/202310112029549.png" style="zoom: 67%;" />
 
 这里选择的是7.0版本的配置文件，首先创建容器的数据挂载文件夹
 
@@ -149,10 +149,10 @@ redis客户端软件的话推荐两个，虽然navicat也支持redis连接，但
 
 上面两个都是开源的，且都支持中文，我都有在用，前者毕竟c++写的项目，nodejs性能跟它没法比，但后者界面更加人性化，功能要多很多。
 
-<img src="https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202310112123845.png" style="zoom: 67%;" />
+<img src="/img/202310112123845.png" style="zoom: 67%;" />
 
 如果前面的配置正常来搞的话这里连接是不会出问题的。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202310112125867.png)
+![](/img/202310112125867.png)
 
 可以看到关于redis的很多统计信息。

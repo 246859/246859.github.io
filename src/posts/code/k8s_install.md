@@ -12,7 +12,7 @@ tag:
 
 #  在Linux上搭建K8s集群
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202309251850239.png)
+![](/img/202309251850239.png)
 
 
 

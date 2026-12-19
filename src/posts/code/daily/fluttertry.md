@@ -12,7 +12,7 @@ tag:
   - 
 ---
 # Flutter在windows桌面软件开发
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202307291114364.png)
+![](/img/202307291114364.png)
 <!-- more -->
 ---
 最近打算试一试桌面软件的开发，苦于没有QT基础，并且go的GUI生态太拉跨了。后来在网上了解到Flutter，现在已经可以稳定开发windows桌面软件了，结合Dart进行开发，而且性能相当的可以，于是本文记录一下flutter的尝试。
@@ -27,7 +27,7 @@ Flutter安装：[安装和环境配置 - Flutter 中文文档 - Flutter 中文�
 
 第一件事是下载flutter，由于是谷歌开源的，部分网页需要魔法上网。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202307291155426.png)
+![](/img/202307291155426.png)
 
 下载下来后就是一个压缩包，Flutter SDK是包含了完整的Dart SDK，解压到自己想要的位置后将bin目录添加到系统变量中。
 
@@ -133,14 +133,14 @@ Edge (web)        • edge    • web-javascript • Microsoft Edge 115.0.1901.1
 
 这里有web和windows可选，都可以试一试
 
-![windows桌面软件](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202307291234496.png)
+![windows桌面软件](/img/202307291234496.png)
 
-![web](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202307291235487.png)
+![web](/img/202307291235487.png)
 
 ## 体验
 
 整个过程的初体验还是很不错的，没有深入了解的情况下不太好评价其他地方。在打开web的时候发现整个界面不是传统的html元素，相当于是flutter自己渲染的一套canvas，只能说有点东西。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202307291238083.png)
+![](/img/202307291238083.png)
 
 等到后面学习的足够深入了再回头做一个系统点的评价。

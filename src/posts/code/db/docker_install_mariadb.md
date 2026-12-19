@@ -13,7 +13,7 @@ tag:
 
 # Docker上安装MariaDB
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202310111859077.png)
+![](/img/202310111859077.png)
 <!-- more -->
 ---
 
@@ -29,7 +29,7 @@ tag:
 
 镜像地址：[mariadb - Official Image | Docker Hub](https://hub.docker.com/_/mariadb)
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202310121029029.png)
+![](/img/202310121029029.png)
 
 目前的维护版本有11和10，因为是开源社区维护的，所以版本迭代要比mysql快很多，这里选择相对稳定的10
 
@@ -142,6 +142,6 @@ MariaDB [(none)]> show databases;
 
 我用的navicat15，已经支持mariadb，正常来说它的协议应该跟mysql完全兼容。
 
-<img src="https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202310121055491.png" style="zoom: 80%;" />
+<img src="/img/202310121055491.png" style="zoom: 80%;" />
 
 就目前而言感受不到太大的区别，以后用的深了一点再来评价吧。

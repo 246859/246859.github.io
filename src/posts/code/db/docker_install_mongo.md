@@ -13,7 +13,7 @@ tag:
 
 # Docker上安装MongoDB
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202310111838486.png)
+![](/img/202310111838486.png)
 <!-- more -->
 ---
 
@@ -285,4 +285,4 @@ test>
 
 navicat也支持mongodb数据库，如果上面操作正确的话，连接应该是不会有问题的。
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202310112316660.png)
+![](/img/202310112316660.png)

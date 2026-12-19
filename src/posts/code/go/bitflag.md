@@ -13,7 +13,7 @@ tag:
 
 # 位运算保存状态
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202311291911647.png)
+![](/img/202311291911647.png)
 
 <!-- more -->
 ---

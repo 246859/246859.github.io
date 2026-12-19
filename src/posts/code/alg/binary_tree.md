@@ -13,7 +13,7 @@ tag:
 
 # 二叉树的遍历
 
-![](https://public-1308755698.cos.ap-chongqing.myqcloud.com//img/202402011303985.png)
+![](/img/202402011303985.png)
 <!-- more -->
 ---
 二叉树的遍历分三种
